@@ -86,7 +86,7 @@ export class HospitalDashboardComponent {
   columns = ['date', 'donor', 'result'];
   recentScans$ = of([
     { date: 'Aujourd\'hui 10:30', donor: 'John Doe', valid: true },
-    { date: 'Hier 16:45', donor: 'Alice Smith', valid: true },
+    { date: 'Hier 16:45', donor: 'reine big', valid: true },
     { date: 'Hier 11:15', donor: 'Inconnu', valid: false }
   ]);
 }

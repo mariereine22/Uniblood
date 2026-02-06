@@ -55,7 +55,6 @@ import { MaterialModule } from '../../shared/material.module';
                     <mat-option value="UCB">UCB (Université Catholique de Bukavu)</mat-option>
                     <mat-option value="UOB">UOB (Université Officielle de Bukavu)</mat-option>
                     <mat-option value="UEA">UEA (Université Évangélique en Afrique)</mat-option>
-                    <mat-option value="ISTA">ISTA Bukavu</mat-option>
                   </mat-select>
                 </mat-form-field>
 
@@ -137,14 +136,14 @@ export class ProfileComponent implements OnInit {
     ).subscribe(state => {
       const u = state.profile;
       if (u) {
-        this.user = { ...u }; // Clone to avoid direct mutation before save
+        this.user = { ...u }; 
         if (this.isDonor(this.user)) {
             if (this.user.birthDate) {
-                // Format Date for Input
+                
                 const d = (this.user.birthDate as any).toDate ? (this.user.birthDate as any).toDate() : new Date(this.user.birthDate);
                 this.birthDateString = d.toISOString().split('T')[0];
             } else {
-                // Default to a sensible date (e.g. 25 years ago) instead of current 2026
+                
                 this.birthDateString = '2000-01-01';
                 this.user.birthDate = new Date('2000-01-01');
             }
@@ -177,7 +176,7 @@ export class ProfileComponent implements OnInit {
     this.message = '';
     console.log('ProfileComponent: Saving user profile...', this.user.uid);
 
-    // Ensure birthDate is a proper date object if string was used
+   
     if (this.birthDateString) {
       this.user.birthDate = new Date(this.birthDateString);
     }
